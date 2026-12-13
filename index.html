@@ -24,7 +24,23 @@ a{color:white}
 p{line-height:1.7;color:gainsboro}
 .footer{text-align:center;color:gray;padding:20px}
 .stars{font-size:22px;letter-spacing:8px}
-</style>
+body{background:linear-gradient(180deg,black,maroon,black);background-size:100% 300%;animation:langit 7s ease infinite}
+@keyframes langit{0%,100%{background-position:50% 0%}50%{background-position:50% 100%}}
+.avatar{border-color:crimson;animation:melayang 3s ease-in-out infinite;box-shadow:0 0 35px crimson}
+@keyframes melayang{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+h1{color:white;text-shadow:4px 4px 0 crimson;animation:muncul 1s ease both;letter-spacing:5px}
+@keyframes muncul{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.stars{color:crimson;animation:kelip 1s ease-in-out infinite alternate}
+@keyframes kelip{from{opacity:0.3}to{opacity:1}}
+.card{border-color:crimson;box-shadow:0 0 18px maroon;animation:geser 0.9s ease both;transition:transform 0.3s}
+.card:hover{transform:translateY(-6px) rotate(-0.7deg)}
+@keyframes geser{from{opacity:0;transform:translateX(-45px)}to{opacity:1;transform:translateX(0)}}
+h2{border-bottom:3px solid crimson}
+.btn{background:crimson;color:white;border-color:crimson;transition:transform 0.2s}
+.btn:hover{transform:scale(1.1) rotate(-2deg)}
+.btn2{background:black;color:crimson}
+.tag{border-color:crimson;color:white}
+.footer{color:crimson}</style>
 </head>
 <body>
 <div class="wrap">
@@ -74,3 +90,4 @@ Karawang, Jawa Barat, Indonesia</p>
 </div>
 </body>
 </html>
+
