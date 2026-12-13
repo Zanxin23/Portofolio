@@ -100,26 +100,39 @@ Karawang, Jawa Barat, Indonesia</p>
 <button id="musikBtn" onclick="musik()" style="position:fixed;bottom:20px;right:20px;background:black;color:crimson;border:2px solid crimson;padding:14px 20px;border-radius:30px;font-weight:bold;z-index:99">🎵 OPENING</button>
 <script>
 var main=false,audioCtx,timer;
-function nada(f,t,d){
+function nada(f,t,d,v){
   var o=audioCtx.createOscillator(),g=audioCtx.createGain();
-  o.type='triangle';o.frequency.value=f;
-  g.gain.setValueAtTime(0.2,t);
+  o.type='sawtooth';o.frequency.value=f;
+  g.gain.setValueAtTime(v,t);
   g.gain.exponentialRampToValueAtTime(0.001,t+d);
   o.connect(g);g.connect(audioCtx.destination);
   o.start(t);o.stop(t+d);
+}
+function ledakan(t){
+  var akor=[110,164,220,261,329];
+  for(var i=0;i<akor.length;i++)nada(akor[i],t,1.8,0.12);
+  nada(55,t,2,0.3);
+}
+function putar(){
+  var t=audioCtx.currentTime;
+  nada(110,t,1.6,0.08);
+  nada(116,t+0.8,1.6,0.08);
+  nada(110,t+1.6,1.6,0.1);
+  ledakan(t+2.6);
+  nada(220,t+2.6,0.5,0.15);
+  nada(261,t+3.1,0.5,0.15);
+  nada(329,t+3.6,0.8,0.15);
+  ledakan(t+4.6);
+  nada(392,t+4.6,0.5,0.15);
+  nada(329,t+5.1,0.5,0.15);
+  nada(261,t+5.6,1,0.15);
 }
 function musik(){
   if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
   if(main){main=false;clearInterval(timer);document.getElementById('musikBtn').innerText='🎵 OPENING';return;}
   main=true;document.getElementById('musikBtn').innerText='⏸️ STOP';
-  var lagu=[110,130,146,164,196,164,146,130,110,98,110,130];
-  function putar(){
-    var t=audioCtx.currentTime;
-    for(var i=0;i<lagu.length;i++)nada(lagu[i],t+i*0.4,0.45);
-  }
-  putar();timer=setInterval(putar,4800);
+  putar();timer=setInterval(putar,7000);
 }
 </script>
-</script></body>
 </html>
 
