@@ -104,19 +104,29 @@ Karawang, Jawa Barat, Indonesia</p>
 
 <div class="footer">★ KHITATSU © 2026 • Hunting Early Gems ★</div>
 </div>
-<button onclick="teriak()" style="position:fixed;bottom:20px;right:20px;background:crimson;color:white;border:2px solid white;padding:14px 20px;border-radius:30px;font-weight:bold;z-index:99">⚔️ TERIAK</button>
+<button id="musikBtn" onclick="musik()" style="position:fixed;bottom:20px;right:20px;background:black;color:crimson;border:2px solid crimson;padding:14px 20px;border-radius:30px;font-weight:bold;z-index:99">🎵 OPENING</button>
 <script>
-function teriak(){
-  var a=new (window.AudioContext||window.webkitAudioContext)();
-  var o=a.createOscillator(),g=a.createGain();
-  o.type='sawtooth';
-  o.frequency.setValueAtTime(900,a.currentTime);
-  o.frequency.exponentialRampToValueAtTime(180,a.currentTime+1.4);
-  g.gain.setValueAtTime(0.25,a.currentTime);
-  g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+1.5);
-  o.connect(g);g.connect(a.destination);
-  o.start();o.stop(a.currentTime+1.5);
+var main=false,audioCtx,timer;
+function nada(f,t,d){
+  var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type='triangle';o.frequency.value=f;
+  g.gain.setValueAtTime(0.2,t);
+  g.gain.exponentialRampToValueAtTime(0.001,t+d);
+  o.connect(g);g.connect(audioCtx.destination);
+  o.start(t);o.stop(t+d);
 }
+function musik(){
+  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(main){main=false;clearInterval(timer);document.getElementById('musikBtn').innerText='🎵 OPENING';return;}
+  main=true;document.getElementById('musikBtn').innerText='⏸️ STOP';
+  var lagu=[110,130,146,164,196,164,146,130,110,98,110,130];
+  function putar(){
+    var t=audioCtx.currentTime;
+    for(var i=0;i<lagu.length;i++)nada(lagu[i],t+i*0.4,0.45);
+  }
+  putar();timer=setInterval(putar,4800);
+}
+</script>
 </script></body>
 </html>
 
