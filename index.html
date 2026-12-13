@@ -88,6 +88,19 @@ Karawang, Jawa Barat, Indonesia</p>
 
 <div class="footer">★ KHITATSU © 2026 • Hunting Early Gems ★</div>
 </div>
-</body>
+<button onclick="teriak()" style="position:fixed;bottom:20px;right:20px;background:crimson;color:white;border:2px solid white;padding:14px 20px;border-radius:30px;font-weight:bold;z-index:99">⚔️ TERIAK</button>
+<script>
+function teriak(){
+  var a=new (window.AudioContext||window.webkitAudioContext)();
+  var o=a.createOscillator(),g=a.createGain();
+  o.type='sawtooth';
+  o.frequency.setValueAtTime(900,a.currentTime);
+  o.frequency.exponentialRampToValueAtTime(180,a.currentTime+1.4);
+  g.gain.setValueAtTime(0.25,a.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+1.5);
+  o.connect(g);g.connect(a.destination);
+  o.start();o.stop(a.currentTime+1.5);
+}
+</script></body>
 </html>
 
