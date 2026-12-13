@@ -147,5 +147,9 @@ function musik(){
   putar();timer=setInterval(putar,7000);
 }
 </script>
-<div id="tangan" style="position:fixed;top:20px;left:-90px;font-size:72px;z-index:98;pointer-events:none;opacity:0.55;filter:grayscale(1) brightness(2.2) blur(1px) drop-shadow(0 0 18px white)">🖐️</div></html>
+<div id="tangan">🖐️</div>
+<style>
+#tangan{position:fixed;top:25vh;left:-90px;font-size:76px;z-index:98;pointer-events:none;opacity:0.6;filter:grayscale(1) brightness(2.2) blur(1px) drop-shadow(0 0 18px white);animation:tanganHantu 6s ease-in-out infinite}
+@keyframes tanganHantu{0%{left:-90px;transform:rotate(-20deg)}35%{left:65vw;transform:rotate(25deg) scale(1.4)}55%{left:65vw;transform:rotate(10deg) scale(1.2)}100%{left:110vw;transform:rotate(35deg)}}
+</style></html>
 
